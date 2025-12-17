@@ -12,15 +12,6 @@ class ResourcesWidget extends StatelessWidget {
       create: (context) => ResourcesBloc()..add(LoadResources()),
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: AppBar(
-          title: const Text(
-            "My Resources",
-            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
-          ),
-          backgroundColor: Colors.white,
-          elevation: 0,
-          centerTitle: true,
-        ),
         body: BlocBuilder<ResourcesBloc, ResourcesState>(
           builder: (context, state) {
             if (state is ResourcesLoading) {
@@ -33,11 +24,14 @@ class ResourcesWidget extends StatelessWidget {
               return ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
-                  _buildSectionHeader(
-                    context, 
-                    title: "Study Materials", 
-                    category: "study", 
-                    icon: Icons.auto_stories,
+                  Padding(
+                    padding: EdgeInsetsGeometry.only(top: 15),
+                    child: _buildSectionHeader(
+                      context, 
+                      title: "Study Materials", 
+                      category: "study", 
+                      icon: Icons.auto_stories,
+                    )
                   ),
                   const SizedBox(height: 10),
                   if (state.studyLinks.isEmpty) _buildEmptyState(),
